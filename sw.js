@@ -1,4 +1,4 @@
-const CACHE='flightlog-web-v1.5.1', ASSETS=['./','./index.html','./manifest.webmanifest','./famet-icon-v14.png','./famet-icon-v14.svg'], PHOTOS=["https://ejercito.defensa.gob.es/Galerias/Imagenes/unidades/Madrid/famet/imagenes/JGU_23.jpg","https://ejercito.defensa.gob.es/Galerias/Imagenes/unidades/Madrid/famet/imagenes/bhela_I.jpg"];
+const CACHE='flightlog-web-v1.5.2', ASSETS=['./','./index.html','./manifest.webmanifest','./famet-icon-v14.png','./famet-icon-v14.svg'], PHOTOS=["https://ejercito.defensa.gob.es/Galerias/Imagenes/unidades/Madrid/famet/imagenes/JGU_23.jpg","https://ejercito.defensa.gob.es/Galerias/Imagenes/unidades/Madrid/famet/imagenes/bhela_I.jpg"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));})()));
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE')self.skipWaiting();});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('flightlog-web-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
